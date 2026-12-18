@@ -23,7 +23,7 @@ class AzraelView(ctx: Context, private val send: (String) -> Unit) : View(ctx) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(14, 10, 10) }
     private val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3f; color = Color.rgb(120, 20, 20) }
     private val glow = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 4f; color = red; setShadowLayer(14f, 0f, 0f, red) }
-    private val txt = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = red; textAlign = Paint.Align.CENTER; setShadowLayer(12f, 0f, 0f, red) }
+    private val txt = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = Typeface.create("sans-serif", Typeface.NORMAL); color = red; textAlign = Paint.Align.CENTER; setShadowLayer(8f, 0f, 0f, red) }
     private val hintP = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(255, 150, 150); textAlign = Paint.Align.RIGHT }
     private val bmpP = Paint(Paint.FILTER_BITMAP_FLAG)
 
@@ -51,7 +51,7 @@ class AzraelView(ctx: Context, private val send: (String) -> Unit) : View(ctx) {
 
     override fun onMeasure(w: Int, h: Int) {
         val width = MeasureSpec.getSize(w)
-        setMeasuredDimension(width, (width * 0.62f).toInt())
+        setMeasuredDimension(width, (width * 0.85f).toInt())
     }
 
     private fun layoutKeys() {
@@ -80,7 +80,7 @@ class AzraelView(ctx: Context, private val send: (String) -> Unit) : View(ctx) {
         c.drawColor(Color.BLACK)
         layoutKeys()
         // logo en fond, centré derrière les touches
-        val bw = width * 0.62f
+        val bw = width * 0.70f
         val bh = bw * bgBmp.height / bgBmp.width
         val cx = width / 2f
         val cy = height * 0.12f + (height * 0.88f) / 2f
@@ -103,7 +103,7 @@ class AzraelView(ctx: Context, private val send: (String) -> Unit) : View(ctx) {
                 else -> {
                     txt.textSize = k.r.height() * (if (k.label.length > 1) 0.30f else 0.42f)
                     val lab = if (caps || k.label.length > 1) k.label else k.label.lowercase()
-                    val shown = if (symbols) k.label else if (caps) k.label else lab
+                    val shown = k.label
                     c.drawText(shown, k.r.centerX(), k.r.centerY() + txt.textSize * 0.35f, txt)
                     k.hint?.let { hintP.textSize = k.r.height() * 0.18f; c.drawText(it, k.r.right - 10, k.r.top + hintP.textSize + 6, hintP) }
                 }
